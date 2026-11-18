@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased (Derge folio and line)
+
+Each segment gives where it stands in the Derge edition (see `derge` under *Segments* in the README). The text, the
+apparatus and the crosswalk are those of 2026-11-17.
+
+- `text/`: new field `derge`, from the syllable alignment with the Esukhia Derge Kangyur and Tengyur, run again on the
+  new segments: the Derge volume, folio and line where the segment begins and every line that begins inside it, with
+  the offset in `tibetan_unicode`; `exact` is `false` where the line begins in a stretch the witness reads differently.
+  Tengyur: 99.1% of the segments (98.0% of the lines exact). Kangyur: 97.4% (93.7%); the input is the Lhasa edition,
+  so `derge` is where the same text stands in the Derge Kangyur. `null` in the Sungbum and in works without a Toh
+  number.
+- `catalog/derge_volumes.tsv` (new): the 316 Esukhia volumes (Kangyur 103, Tengyur 213), with section and volume
+  letter in Tibetan script and Wylie.
+- Checked: 120,017 of the 120,360 Tengyur ACIP page breaks fall where line 1 of that Derge page begins, 99 more within
+  40 characters; 61 random text files are unchanged but for the new field.
+- `README.md`: the reading site shows the new segments.
+
 ## 2026-11-17 (segments, plain conversion, pages)
 
 The text is cut into new segments, the plain conversion takes the fixes of the older converter run, nearly all

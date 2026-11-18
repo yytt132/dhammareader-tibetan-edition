@@ -11,12 +11,13 @@ Release announcement: [English](ANNOUNCEMENT.md) · [한국어](ANNOUNCEMENT.ko.
 
 | Path | Content |
 |---|---|
-| `text/<collection>/<work>.jsonl.gz` | One line per segment (SID), in reading order: `block_type`, `boundary_status`, `acip_original`, `tibetan_unicode` (plain conversion), `tibetan_unicode_corrected` (only where a correction applies), `pages` (the folios of the input it spans), `children` (its sentences, verse lines or mantra phrases), `toh` (see *Segments*) |
+| `text/<collection>/<work>.jsonl.gz` | One line per segment (SID), in reading order: `block_type`, `boundary_status`, `acip_original`, `tibetan_unicode` (plain conversion), `tibetan_unicode_corrected` (only where a correction applies), `pages` (the folios of the input it spans), `derge` (the Derge volume, folio and line it spans), `children` (its sentences, verse lines or mantra phrases), `toh` (see *Segments*) |
 | `apparatus/<collection>/<work>.jsonl.gz` | Apparatus entries: span in the ACIP original or the Unicode text of a segment (`sid`; `end_sid` where a span runs on into a later segment), lemma, reading, type, action, rule, confidence, status (`accepted` / `proposed` / `rejected` / `unresolved`), evidence (witness and folio.line), and `old_sid`, the entry's SID in the 2026-11-14 release |
 | `crosswalk/<collection>/<work>.tsv.gz` | From the SIDs of the 2026-11-14 release to the segments of this release: for every old SID, the part of its text that each new segment holds, as offsets in the ACIP and in the Unicode text on both sides |
 | `apparatus/rules.tsv` | Rule table for the rule-based corrections (approved 2026-11-03) |
 | `catalog/works.tsv` | Work list with ACIP id, Toh number and mapping status, counts |
 | `catalog/parts.tsv` | Toh mapping of the texts gathered in the ACIP catch-all `unknown` files |
+| `catalog/derge_volumes.tsv` | The Derge volumes `derge` numbers: section and volume letter, in Tibetan script and Wylie, and the Esukhia file |
 | `catalog/left_out.tsv` | Parts left out: exact duplicate files, chapter files that repeat a volume, texts without a Derge counterpart, Sungbum works under copyright |
 | `catalog/titles.tsv` | Titles of every work and of every text in the ACIP catch-all files (`part_of`): ACIP, Wylie, Tibetan script, rKTs standard Tibetan, Sanskrit, Chinese, Korean, and Korean readings of the Tibetan and Sanskrit titles (see *Titles and persons*) |
 | `catalog/persons.tsv` | Authors, translators and revisors per work: name, Korean reading, BDRC person id, source, colophon name |
@@ -57,9 +58,27 @@ the shads of the two texts do not line up.
 begins inside it, as `{"page": "2B", "start": 412, "unicode_start": 380}`, with `start` an offset into
 `acip_original` and `unicode_start` one into `tibetan_unicode`. The labels are the page markers of the ACIP input,
 taken as ACIP gives them: nearly all are folio and side (`@2B`: folio 2, side B), a few Sungbum files number pages
-(`12`) or use labels of their own (`III-01`). They have not been checked against the printed editions here. `page` is
-`null` for text before the first marker of a file and where a file numbers its pages twice over (5,868 segments, all
-but 10 in the Sungbum).
+(`12`) or use labels of their own (`III-01`). In the Tengyur they agree with the Derge witness (see `derge`); the others
+have not been checked against the printed editions here. `page` is `null` for text before the first marker of a file
+and where a file numbers its pages twice over (5,868 segments, all but 10 in the Sungbum).
+
+`derge` places a segment in the Derge edition, by the syllable alignment with the Esukhia Derge Kangyur and Tengyur
+(see *How the edition is made*, step 4, run again on the new segments): the Derge line in effect where the segment
+begins (`unicode_start` 0) and every line that begins inside it, as
+`{"edition": "tengyur", "volume": 96, "page": "1b", "line": 3, "unicode_start": 212, "exact": true}`, with
+`unicode_start` an offset into `tibetan_unicode`. `volume` is the number of the Esukhia witness volume;
+`catalog/derge_volumes.tsv` gives its section and volume letter (96: *dbu ma*, *tsa*), so that this line is cited as
+D 96 (*dbu ma*, *tsa*) 1b3, or by Toh number and folio. `exact` is `false` where the line begins in a stretch that reads
+differently in the witness: the place is then the one at the same share of that stretch and may be some syllables off.
+Volume, page and line are `null` from where the alignment loses the witness.
+
+- Tengyur: the input is the Derge edition itself, so these are the lines of its own folios. Of the 120,360 ACIP page
+  breaks, 120,017 fall exactly where line 1 of that Derge page begins, and 99 within 40 characters of it. 99.1% of the
+  segments have a Derge line (98.0% of the lines exact).
+- Kangyur: the input is the Lhasa edition. `derge` gives where the same text stands in the Derge Kangyur, for citing
+  by Toh number and Derge folio; the folios of the Lhasa text itself are `pages`. 97.4% of the segments have a Derge
+  line (93.7% exact); 5,380 lines are `null` where the two editions part.
+- Sungbum, which has no witness, and works without a Toh number: `derge` is `null`.
 
 ### From the 2026-11-14 release
 
@@ -72,8 +91,8 @@ anchored on the segment that now holds its span. The Unicode text changes only w
 Old SIDs are not given to other text: the new segments of a work are numbered on from its last old SID (TD03824 had
 `s000000001`–`s000000210`; its new segments begin at `s000000211`). `crosswalk/` follows any old SID and character
 range into the new segments, and the 2026-11-14 release stays on Zenodo
-([10.5281/zenodo.24213726](https://doi.org/10.5281/zenodo.24213726)). The reading site still shows the 2026-11-14 segments and
-their SIDs while the Korean translations are being moved to the new segments.
+([10.5281/zenodo.24213726](https://doi.org/10.5281/zenodo.24213726)). The reading site shows the new segments, with
+the Korean translations moved onto them; a link to an old SID opens the segment that now holds its text.
 
 ### The plain conversion
 
@@ -179,11 +198,26 @@ with gzip.open('text/tengyur/TD03824.jsonl.gz', 'rt', encoding='utf-8') as f:
         print(seg['sid'], ' '.join(p['page'] or '?' for p in seg['pages'] or []))
 ```
 
-Where an SID of the 2026-11-14 release went:
+The Derge volume, folio and line where each segment begins, with the volume's section and letter:
 
 ```python
 import csv
 
+with open('catalog/derge_volumes.tsv', encoding='utf-8') as f:
+    vols = {(r['edition'], int(r['volume'])): r for r in csv.DictReader(f, delimiter='\t')}
+with gzip.open('text/tengyur/TD03824.jsonl.gz', 'rt', encoding='utf-8') as f:
+    for line in f:
+        seg = json.loads(line)
+        d = (seg['derge'] or [None])[0]
+        if d and d['volume'] is not None:
+            v = vols[(d['edition'], d['volume'])]
+            print(seg['sid'], f"D {d['volume']} ({v['section_wylie']}, {v['volume_letter_wylie']}) "
+                              f"{d['page']}{d['line']}", '' if d['exact'] else '(approximate)')
+```
+
+Where an SID of the 2026-11-14 release went:
+
+```python
 with gzip.open('crosswalk/tengyur/TD03824.tsv.gz', 'rt', encoding='utf-8') as f:
     for row in csv.DictReader(f, delimiter='\t'):
         if row['old_sid'] == 'tibetan:tengyur:TD03824:s000000001':
@@ -224,6 +258,8 @@ and for an alignment variant it gives the syllables as aligned, without punctuat
    (commit `1746531`), anchored on unique 6-syllable sequences. Tengyur: 98.65% of 49.4 million syllables aligned.
    Our Kangyur is the Lhasa edition, so where both readings are valid syllables the difference is recorded as an
    edition variant (`V`), not corrected. The Sungbum has no witness: only rule corrections and the converter fix apply.
+   The same alignment, run again on the new segments, gives each syllable the witness's volume, folio and line
+   (`derge`): 97% of the Kangyur and Tengyur syllables match the witness.
 5. **Decisions.** High-confidence witness rules were sample-reviewed before acceptance; medium and low entries stay
    `proposed`. The corrected text is rebuilt mechanically from the accepted entries alone, clause by clause.
 6. **Segments.** The text was cut again by the rules under *Segments* (see *From the 2026-11-14 release*). The rules
@@ -327,15 +363,27 @@ ACIP 티벳대장경(칸규르 라싸판, 텐규르 델게판)과 숭붐의 교�
 구절이며 `acip_original`과 `tibetan_unicode`의 글자 위치로 적는다. `pages`는 마디가 걸친 입력본의 쪽이다. 마디가
 시작하는 쪽(`start` 0)과 마디 안에서 새로 시작하는 쪽마다 `{"page": "2B", "start": 412, "unicode_start": 380}`처럼
 적는다. 쪽 이름은 ACIP 입력본의 쪽 표시를 그대로 옮긴 것으로 거의 모두 장과 면(`@2B`: 2장 뒷면)이고, 숭붐 몇 파일은
-쪽 번호(`12`)나 저만의 표시(`III-01`)를 쓴다. 인쇄본과 대조하지는 않았다. 파일의 첫 쪽 표시 앞의 글과, 한 파일 안에서
-쪽 번호가 되풀이되는 곳은 `null`이다(5,868마디, 10마디 말고는 모두 숭붐).
+쪽 번호(`12`)나 저만의 표시(`III-01`)를 쓴다. 텐규르는 데르게 대조본과 맞고(아래 `derge`), 나머지는 인쇄본과 대조하지
+않았다. 파일의 첫 쪽 표시 앞의 글과, 한 파일 안에서 쪽 번호가 되풀이되는 곳은 `null`이다(5,868마디, 10마디 말고는 모두
+숭붐).
+
+`derge`는 마디가 데르게판의 몇 함 몇 장 몇째 줄에 있는지다. Esukhia 데르게 칸규르·텐규르와의 음절 정렬로 얻었다. 마디가
+시작하는 줄(`unicode_start` 0)과 마디 안에서 새로 시작하는 줄마다
+`{"edition": "tengyur", "volume": 96, "page": "1b", "line": 3, "unicode_start": 212, "exact": true}`처럼 적는다.
+`volume`은 Esukhia 대조본의 함 번호이고, `catalog/derge_volumes.tsv`가 그 부와 함 글자를 준다(96: 중관부 *dbu ma*, *tsa*
+함). 그래서 위 줄은 D 96(*dbu ma*, *tsa*) 1b3, 곧 1장 뒷면 셋째 줄로 인용한다. `exact`가 `false`면 그 줄이 대조본과
+글이 다른 구간에서 시작하는 것으로, 위치를 그 구간의 같은 비율 자리로 잡았으므로 몇 음절 어긋날 수 있다.
+텐규르는 입력본이 데르게판 자체라서 이것이 곧 그 책의 줄이다. ACIP 쪽 바뀜 120,360곳 가운데 120,017곳이 데르게판 그
+쪽 첫째 줄이 시작하는 자리와 정확히 같다. 칸규르는 입력본이 라싸판이므로, `derge`는 같은 글이 데르게 칸규르의 어디에
+있는지를 준다(Toh 번호와 데르게판 장으로 인용할 때 쓴다). 라싸판 자체의 쪽은 `pages`다. 데르게 줄이 붙은 마디는
+텐규르 99.1%(정확 98.0%), 칸규르 97.4%(정확 93.7%)이고, 대조본이 없는 숭붐과 Toh 번호가 없는 문헌은 `null`이다.
 
 2026-11-14 판의 마디는 ACIP 입력본의 쪽 덩어리를 따라 나뉘어, 3분의 1이 구 가운데서 끝나고 아주 긴 마디도 있었다. 이
 판에서 그 마디를 바꿨다. 새 마디를 차례로 이으면 옛 마디의 ACIP와 글자까지 같고, 교정 기록은 모두 그 자리를 담은 새
 마디에 그대로 남는다(옛 번호는 `old_sid`). 유니코드는 옛 변환기가 틀린 곳만 바뀐다(아래 「기계 변환」). 옛 번호는 다른
 글에 다시 쓰지 않는다. 새 마디는 문헌마다 옛 마지막 번호 다음부터 번호를 받으며(중론: 옛 `s000000001`~`s000000210`,
-새 `s000000211`부터), `crosswalk/`가 옛 번호와 글자 범위를 새 마디로 잇는다. 2026-11-14 판은 Zenodo에 그대로 있다. 읽기 사이트는 한국어 번역을 새 마디로 옮기는
-동안 2026-11-14 판의 마디와 번호를 그대로 보여 준다.
+새 `s000000211`부터), `crosswalk/`가 옛 번호와 글자 범위를 새 마디로 잇는다. 2026-11-14 판은 Zenodo에 그대로 있다. 읽기 사이트는 새 마디를 보여 주며, 한국어 번역도
+새 마디로 옮겼다. 옛 번호로 된 링크는 그 글을 담은 새 마디를 연다.
 
 ### 기계 변환
 
