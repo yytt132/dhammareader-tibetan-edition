@@ -7,6 +7,7 @@ canonical text layer with 100% lossless standoff paratext separation (`tibetan_u
 `paratext_standoff`), valid TEI-XML P5 encodings for all 5,562 works (`tei/`), and an independent stratified
 200-segment gold evaluation (`DATASHEET.md`, `reports/gold_eval_200.json`). The diplomatic layers (`acip_original`,
 `tibetan_unicode`, `tibetan_unicode_corrected`), `apparatus/` and `crosswalk/` are unchanged.
+Archived on Zenodo: [10.5281/zenodo.25038864](https://doi.org/10.5281/zenodo.25038864).
 
 - `text/`: new fields `tibetan_unicode_clean` (present on the 12,287 cleaned/annotated segments; `null` where the
   diplomatic baseline is already clean), `clean_status` (`unchanged` / `cleaned` / `flagged_unresolved`), and

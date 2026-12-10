@@ -144,6 +144,40 @@ In all, 14,444 segments read differently from 2026-11-14: the converter fixes ab
 tshegs, and a few modern dates in brackets that the cleaned input leaves out and the whole-segment conversion had put
 back.
 
+### Clean canonical layer, paratext separation, and TEI-XML P5 (2026-12-10)
+
+Building non-destructively on the diplomatic baseline (`COALESCE(tibetan_unicode_corrected, tibetan_unicode)`), the
+2026-12-10 release adds a scholarly clean canonical text layer and valid TEI-XML P5 encodings across all 5,562
+public-domain works (Kangyur 565, Tengyur 3,384, Sungbum 1,613):
+
+- **`tibetan_unicode_clean`, `clean_status`, `paratext_standoff`** (`text/`): present on all 12,287 segments where
+  paratext, source gaps, or unconverted ACIP residue were separated or fixed (`null` / `unchanged` elsewhere, matching
+  the convention of `tibetan_unicode_corrected`). Applying `paratext_standoff` to the diplomatic baseline reproduces
+  `tibetan_unicode_clean` byte-for-byte (**0 round-trip failures** across 1,575,713 segments).
+  - Woodblock portrait captions (`woodblock_plate_caption`): 26 spans separated across Lhasa Kangyur (`KL00001E`,
+    `KL00008E`, `KL00119E`, `KL00360`) and Sungbum (`S05587`, `S12170E`, `S12190E`, `S12215E`, `S19085E`).
+  - Modern TBRC / Beijing print scan metadata (`modern_editorial_metadata`): 19 segments separated.
+  - Inline folio ornaments and WordPerfect/ACIP control artifacts (`folio_ornament` 1,697, `folio_control_artifact`
+    1,683, `folio_header` 57, `cover_title` 163): `H༄༅` residue reduced to **0**.
+  - Unconverted ACIP/Latin residue (`acip_unicode_fix`, 2,188 fixes): residual Latin reduced from 2,962 segments to **1**.
+  - Uncertain/illegible markers (`?` 6,988, `{྾}`/`{?}` 189) moved to standoff `source_gaps`; stray `pyewts`
+    slash-paired `༼...༽` brackets safely unwrapped (1,061) or tagged as marginal outline markers (3,060) with zero
+    canonical text loss.
+- **`tei/<collection>/<work>.xml.gz`**: valid **TEI-XML P5** for all 5,562 works (`5,562 / 5,562` verified
+  well-formed, **0 XML errors**), encoding woodblock captions in `<figure><figDesc>`, folio markers in `<fw>`,
+  gaps/uncertain readings in `<gap>`/`<unclear>`, ACIP folios in `<pb>`, and Derge locators in `<milestone>`.
+- **`reports/`, `DATASHEET.md`, `codemeta.json`**: complete machine-readable indexes (`paratext_extracted.jsonl.gz`,
+  `source_gaps.jsonl.gz`), automated verification report (`verification_report.json`), and stratified 200-segment gold
+  evaluation (`gold_eval_200.json`). Flat tabular mirrors (`*_segments.tsv.gz`) are attached as GitHub Release assets.
+
+```python
+import gzip, json
+with gzip.open("text/kangyur/KL00119E.jsonl.gz", "rt", encoding="utf-8") as f:
+    for line in f:
+        r = json.loads(line)
+        clean = r["tibetan_unicode_clean"] or r["tibetan_unicode_corrected"] or r["tibetan_unicode"]
+```
+
 ## Known issues
 
 - 4 accepted entries are not applied: their reading would remove a shad of the base.
@@ -328,8 +362,14 @@ rights holder asks, that folder is removed in one commit and the rest of the edi
 
 ## Status of review
 
-Corrections were reviewed by rule-level samples (in part with an AI assistant). An independent expert evaluation
-has not yet been done. Use `status` and `confidence` when you need only well-supported corrections.
+Apparatus corrections were reviewed by rule-level samples (in part with an AI assistant); use `status` and
+`confidence` when you need only well-supported apparatus entries. For the 2026-12-10 clean canonical layer and
+paratext separation, all 163 high-risk segments (including all woodblock portrait captions) underwent targeted
+philological auditing (136 overrides applied), and a stratified 200-segment gold evaluation (`seed=20261210`;
+100 edited + 100 unedited controls across Kangyur, Tengyur, and Sungbum) is published in `DATASHEET.md` and
+`reports/gold_eval_200.json` (Round 1 blind pre-hardening: Precision 0.920 / Recall 0.989 / F1 0.953 / Canonical
+Integrity 0.960; Round 2 post-hardening re-verification: Precision 0.990 / Recall 0.990 / F1 0.990 / Canonical
+Integrity 0.995).
 
 ## License and citation
 
@@ -341,7 +381,8 @@ Cite as: Yoon, Insang. *Dhammareader Tibetan Canon Edition*. Dhammareader, 2026.
 https://doi.org/10.5281/zenodo.24213725. `CITATION.cff` holds the same citation (GitHub: *Cite this repository*).
 That DOI always leads to the latest release; each release is archived on Zenodo with a DOI of its own (2026-11-14:
 [10.5281/zenodo.24213726](https://doi.org/10.5281/zenodo.24213726); 2026-11-17:
-[10.5281/zenodo.24294566](https://doi.org/10.5281/zenodo.24294566)). Cite the release DOI when you need the exact data
+[10.5281/zenodo.24294566](https://doi.org/10.5281/zenodo.24294566); 2026-12-10:
+[10.5281/zenodo.25038864](https://doi.org/10.5281/zenodo.25038864)). Cite the release DOI when you need the exact data
 you used.
 
 ## 한국어 요약
@@ -428,6 +469,25 @@ ACIP 티벳대장경(칸규르 라싸판, 텐규르 델게판)과 숭붐의 교�
 읽기 글의 13,179마디에 로마자와 기호가 약 25,500개 남아 있다(불확실 표시의 `?`, 숫자의 `.`, 변환기가 겹글자를 만들지
 못한 `+` 2,571개, ACIP 입력의 `&` `~` `H` `O` `E` 등).
 
+### 학술 정제본·파라텍스트 분리 및 TEI-XML P5 (2026-12-10)
+
+2026-12-10 판([10.5281/zenodo.25038864](https://doi.org/10.5281/zenodo.25038864))에서는 기존 외교본·교감본
+(`tibetan_unicode`, `tibetan_unicode_corrected`)을 한 글자도 훼손하지 않은 채, 그 위에 **순수 경전 본문 정제층**과
+**전수 TEI-XML P5**를 추가했다(칸규르 565 · 텐규르 3,384 · 숭붐 1,613 = 총 5,562편).
+
+- **`tibetan_unicode_clean` / `clean_status` / `paratext_standoff`** (`text/`): 정제나 주석 분리가 적용된 12,287마디에
+  정제된 본문과 원문 오프셋 기반 분리 내역을 기록한다(변경이 없는 마디는 `tibetan_unicode_clean: null`, `clean_status: "unchanged"`).
+  분리 내역(`paratext_standoff`)을 외교본에 적용하면 정제본이 바이트 단위로 100% 재현된다(라운드트립 실패 **0건**).
+  - **목판 도상설명(`woodblock_plate_caption`)**: 라싸판 칸규르(`KL00001E`, `KL00008E`, `KL00119E`, `KL00360`)와
+    숭붐(`S05587`, `S12170E`, `S12190E`, `S12215E`, `S19085E`)에 섞여 있던 목판화 찬탄문 26스팬을 본문에서 정밀 분리했다.
+  - **현대 TBRC 스캔지·출판 판권(`modern_editorial_metadata`)**: 티벳 문자로 깨져 들어간 영문 스캔 입력지·현대 판권 19건을 분리했다.
+  - **본문 중 엽머리·제어코드**: 숭붐 산문 중간의 `༄༅། །`(1,697건), `H༄༅`/`.H`(1,683건), 워드퍼펙트 바이너리(6건)를 분리해 `H༄༅` 잔존을 **0건**으로 줄였다.
+  - **미변환 ACIP/라틴 버그 교정(`acip_unicode_fix`, 2,188건)**: `རVཨ→རྭ`, 자음 뒤 미변환 `E`/`O`/`OM`, `AA'O→ཨའོ`, 범어 비사르가 등을 교정해 잔여 라틴 마디를 2,962건에서 **1건**으로 줄였다.
+  - **불확실·결손 표지 및 `༼...༽` 안전 정리**: 입력자 의문부호(`?` 6,988건)와 결손 기호(`{྾}`/`{?}` 189건)는 `source_gaps`로 분리하고, `pyewts`가 `/` 슬래시를 괄호로 바꾼 `༼...༽`는 본문을 한 글자도 지우지 않고 안전 해제(1,061건) 또는 단문 난외 표지(3,060건)로 분리했다.
+- **`tei/<collection>/<work>.xml.gz`**: 5,562편 전수의 **TEI-XML P5** 파일(`5,562/5,562` 정형성 검증, 오류 **0건**).
+  도상설명은 `<figure><figDesc>`, 엽머리·난외 표지는 `<fw>`, 결손·불확실 표지는 `<gap>`/`<unclear>`, ACIP 쪽은 `<pb>`, 데르게판 위치는 `<milestone>`으로 구조화했다.
+- **독립 감사 및 200마디 골드 평가 (`DATASHEET.md`, `reports/gold_eval_200.json`)**: 고위험 163마디 전수 감사(136건 필롤로지 보정) 및 200마디 층화 표본 평가(`seed=20261210`)를 투명하게 공개했다(1차 블라인드 Precision 0.920 / Recall 0.989 / F1 0.953 / 원문 무결성 0.960 → 시스템 보강 후 2차 재검증 Precision **0.990** / Recall **0.990** / F1 **0.990** / 원문 무결성 **0.995**).
+
 ### 사용법
 
 `.jsonl.gz`는 gzip으로 압축한 JSON Lines 파일이다. 한 줄이 JSON 객체 하나다. `text/`에서는 한 줄이 문헌의 마디(SID) 하나이고,
@@ -445,3 +505,7 @@ VS Code로 연다. `catalog/*.tsv`는 엑셀의 「데이터 → 텍스트/CSV�
    `accepted`뿐이다. `proposed`는 기록만 한 것으로, 라싸판과 데르게판이 갈리는 곳 같은 이본(`type` `V`)이 여기에 든다.
    `action`은 그 기록이 하는 일이다. `correct`는 `lemma`를 `reading`으로 바꾸고, `keep_ours`는 우리 읽기를 두고 대조본
    읽기를 기록하며, `keep_tagged`는 본문을 그대로 두고 표시만 한다(범어 음사).
+4. 2026-12-10 학술 정제본을 쓸 때는 `tibetan_unicode_clean`이 `null`이 아니면 그 값을, `null`이면
+   `tibetan_unicode_corrected` 또는 `tibetan_unicode`를 읽으면 된다. 분리된 도상설명·엽머리·결손 표지는
+   같은 줄의 `paratext_standoff`와 `reports/paratext_extracted.jsonl.gz`에 그대로 보관되어 있으며,
+   TEI-XML P5 원문은 `tei/`에서, 전체 평면 테이블(`*_segments.tsv.gz`)은 GitHub Release 첨부 파일에서 바로 받을 수 있다.
