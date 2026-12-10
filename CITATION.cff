@@ -3,10 +3,13 @@ message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Dhammareader Tibetan Canon Edition"
 abstract: >-
-  A corrected Unicode edition of the ACIP Tibetan Kangyur (Lhasa edition),
-  Tengyur (Derge edition) and Sungbum, with an apparatus that records every
-  correction, its type, its evidence and its status, and catalogues of titles
-  and persons.
+  A corrected and scholarly cleaned Unicode edition of the ACIP Tibetan Kangyur
+  (Lhasa edition, 565 works), Tengyur (Derge edition, 3,384 works) and Sungbum
+  (1,613 works), providing diplomatic and cleaned canonical text layers,
+  100% round-trip standoff paratext separation (woodblock plate captions,
+  folio ornaments, modern scan metadata, ACIP conversion fixes), a critical
+  apparatus, Derge volume/folio/line locators, valid TEI-XML P5 encodings,
+  a stratified 200-segment gold evaluation, and catalogues of titles and persons.
 authors:
   - family-names: Yoon
     given-names: Insang
@@ -23,5 +26,7 @@ keywords:
   - Sungbum
   - Buddhist canon
   - ACIP
+  - TEI-XML P5
   - critical apparatus
-date-released: 2026-11-17
+  - paratext separation
+date-released: 2026-12-10

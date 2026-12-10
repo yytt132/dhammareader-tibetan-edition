@@ -1,0 +1,40 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "Dataset",
+  "name": "Dhammareader Tibetan Canon Edition",
+  "version": "2026-12-10",
+  "datePublished": "2026-12-10",
+  "identifier": "https://doi.org/10.5281/zenodo.24213725",
+  "codeRepository": "https://github.com/yytt132/dhammareader-tibetan-edition",
+  "url": "https://dhammareader.com",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "inLanguage": [
+    "bo",
+    "en",
+    "ko"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Insang",
+      "familyName": "Yoon",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Dhammareader"
+      },
+      "@id": "https://orcid.org/0009-0003-5325-5875"
+    }
+  ],
+  "keywords": [
+    "Tibetan",
+    "Kangyur",
+    "Tengyur",
+    "Sungbum",
+    "Buddhist canon",
+    "ACIP",
+    "TEI-XML P5",
+    "critical apparatus",
+    "paratext separation",
+    "digital humanities"
+  ]
+}

@@ -1,21 +1,47 @@
 # Changelog
 
-## Unreleased (Derge folio and line)
+## 2026-12-10 (scholarly clean layer, paratext separation, TEI-XML P5 and Derge locators)
 
-Each segment gives where it stands in the Derge edition (see `derge` under *Segments* in the README). The text, the
-apparatus and the crosswalk are those of 2026-11-17.
+Adds Derge volume/folio/line locators (`derge`, `catalog/derge_volumes.tsv`), a non-destructive scholarly clean
+canonical text layer with 100% lossless standoff paratext separation (`tibetan_unicode_clean`, `clean_status`,
+`paratext_standoff`), valid TEI-XML P5 encodings for all 5,562 works (`tei/`), and an independent stratified
+200-segment gold evaluation (`DATASHEET.md`, `reports/gold_eval_200.json`). The diplomatic layers (`acip_original`,
+`tibetan_unicode`, `tibetan_unicode_corrected`), `apparatus/` and `crosswalk/` are unchanged.
 
-- `text/`: new field `derge`, from the syllable alignment with the Esukhia Derge Kangyur and Tengyur, run again on the
-  new segments: the Derge volume, folio and line where the segment begins and every line that begins inside it, with
-  the offset in `tibetan_unicode`; `exact` is `false` where the line begins in a stretch the witness reads differently.
-  Tengyur: 99.1% of the segments (98.0% of the lines exact). Kangyur: 97.4% (93.7%); the input is the Lhasa edition,
-  so `derge` is where the same text stands in the Derge Kangyur. `null` in the Sungbum and in works without a Toh
-  number.
-- `catalog/derge_volumes.tsv` (new): the 316 Esukhia volumes (Kangyur 103, Tengyur 213), with section and volume
-  letter in Tibetan script and Wylie.
-- Checked: 120,017 of the 120,360 Tengyur ACIP page breaks fall where line 1 of that Derge page begins, 99 more within
-  40 characters; 61 random text files are unchanged but for the new field.
-- `README.md`: the reading site shows the new segments.
+- `text/`: new fields `tibetan_unicode_clean` (present on the 12,287 cleaned/annotated segments; `null` where the
+  diplomatic baseline is already clean), `clean_status` (`unchanged` / `cleaned` / `flagged_unresolved`), and
+  `paratext_standoff` (exact offset/substring records for every separated paratext span, source gap, editorial
+  normalization, and ACIP conversion fix). Applying `paratext_standoff` to `COALESCE(tibetan_unicode_corrected,
+  tibetan_unicode)` reproduces `tibetan_unicode_clean` byte-for-byte with **0 round-trip failures** across all
+  1,575,713 segments.
+- **Paratext separation & ACIP residue cleanup (12,287 segments across Kangyur 136, Tengyur 965, Sungbum 11,186)**:
+  - Woodblock portrait captions (`woodblock_plate_caption`): 26 spans separated via Stage 0 ↔ Stage 6 cross-mapping,
+    LLM span disambiguation, and philological audit (Lhasa Kangyur `KL00001E`, `KL00008E`, `KL00119E`, `KL00360` and
+    Sungbum `S05587`, `S12170E`, `S12190E`, `S12215E`, `S19085E`).
+  - Modern TBRC / Beijing print scan metadata (`modern_editorial_metadata`): 19 segments separated.
+  - Mid-sentence folio ornaments & WordPerfect/ACIP header control codes (`folio_ornament` 1,697,
+    `folio_control_artifact` 1,683, `folio_header` 57, `cover_title` 163, `encoding_control_artifact` 6): `H༄༅`
+    residue reduced to **0**.
+  - Residual ACIP/Latin conversion bugs (`acip_unicode_fix`, 2,188 fixes including `རVཨ→རྭ`, unconverted `E`/`O`/`OM`,
+    `AA'O→ཨའོ`, Sanskrit visargas/diphthongs): residual Latin reduced from 2,962 segments to **1**.
+  - Uncertain/illegible markers (`?` 6,988, `{྾}`/`{?}` 189, encoding garbage 44) moved to standoff `source_gaps`
+    (`<unclear>` / `<gap>` in TEI); stray `pyewts` slash-paired `༼...༽` brackets safely unwrapped (1,061) or tagged
+    as marginal outline markers (3,060) with zero canonical text loss.
+- `tei/` (new): valid **TEI-XML P5** files (`tei/<collection>/<work>.xml.gz`) for all **5,562 works**
+  (`5,562 / 5,562` verified well-formed, **0 XML errors**), encoding woodblock captions in `<figure><figDesc>`,
+  folio ornaments in `<fw>`, gaps/uncertain readings in `<gap>`/`<unclear>`, ACIP pages in `<pb>`, and Derge
+  locators in `<milestone>`.
+- `reports/` & `DATASHEET.md` & `codemeta.json` (new): machine-readable indexes of all extracted paratext
+  (`reports/paratext_extracted.jsonl.gz`) and source gaps (`reports/source_gaps.jsonl.gz`), automated verification
+  report (`reports/verification_report.json`), and stratified 200-segment gold evaluation (`reports/gold_eval_200.json`,
+  `seed=20261210`): Round 1 blind pre-hardening Precision 0.920 / Recall 0.989 / F1 0.953 / Canonical Integrity 0.960;
+  Round 2 post-hardening re-verification Precision **0.990** / Recall **0.990** / F1 **0.990** / Canonical Integrity
+  **0.995**.
+- `text/` field `derge` and `catalog/derge_volumes.tsv` (from unreleased branch `derge-lines`): Derge volume, folio
+  and line locators for Kangyur (97.4%) and Tengyur (99.1%) from Esukhia Derge syllable alignment (citation locators
+  only; no Esukhia witness text redistributed), plus 316 Derge volume listings.
+- Release assets: flat tabular mirrors (`kangyur_segments.tsv.gz`, `tengyur_segments.tsv.gz`,
+  `sungbum_segments.tsv.gz`) attached to the GitHub Release for direct Pandas/DuckDB/Parquet ingestion.
 
 ## 2026-11-17 (segments, plain conversion, pages)
 

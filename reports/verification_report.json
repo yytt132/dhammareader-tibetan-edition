@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-10T16:17:52",
+  "totals": {
+    "works": 5562,
+    "segments": 1575713,
+    "edited_segments": 12287,
+    "paratext_extracted": 6712,
+    "source_gaps": 7450
+  },
+  "by_collection": {
+    "kangyur": {
+      "works": 565,
+      "segments": 378276,
+      "edited_segments": 136,
+      "paratext_extracted": 33,
+      "source_gaps": 12
+    },
+    "sungbum": {
+      "works": 1613,
+      "segments": 429238,
+      "edited_segments": 11186,
+      "paratext_extracted": 6598,
+      "source_gaps": 7437
+    },
+    "tengyur": {
+      "works": 3384,
+      "segments": 768199,
+      "edited_segments": 965,
+      "paratext_extracted": 81,
+      "source_gaps": 1
+    }
+  },
+  "paratext_and_fix_counts": {
+    "uncertain_reading": 7218,
+    "empty_bracket_marker": 3127,
+    "marginal_outline_tag": 3060,
+    "post_edit_typography": 2524,
+    "acip_unicode_fix": 2192,
+    "folio_ornament": 1698,
+    "folio_control_artifact": 1683,
+    "pyewts_slash_bracket_unwrapped": 1061,
+    "stray_brace_removed": 262,
+    "illegible": 189,
+    "cover_title": 163,
+    "editorial_brace_unwrapped": 127,
+    "stray_bracket_removed": 95,
+    "folio_header": 57,
+    "encoding_garbage": 44,
+    "woodblock_plate_caption": 26,
+    "modern_editorial_metadata": 19,
+    "encoding_control_artifact": 6,
+    "missing_or_damaged": 1
+  },
+  "roundtrip_failures": 0,
+  "xml_wellformed_checked": 5562,
+  "xml_wellformed_errors": 0,
+  "license_violations": 0,
+  "excluded_parts_count": 733,
+  "residual_defects_in_bo_clean": {
+    "curly": 2,
+    "gug": 277,
+    "mojibake": 8,
+    "latin": 1,
+    "qmark": 8
+  },
+  "gold_eval_200_metrics": {
+    "precision": 0.92,
+    "recall": 0.9892,
+    "f1": 0.9534,
+    "canonical_integrity_rate": 0.96
+  },
+  "manifest_files": 11140,
+  "manifest_total_bytes": 831657638
+}

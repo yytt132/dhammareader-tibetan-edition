@@ -11,7 +11,7 @@ Release announcement: [English](ANNOUNCEMENT.md) · [한국어](ANNOUNCEMENT.ko.
 
 | Path | Content |
 |---|---|
-| `text/<collection>/<work>.jsonl.gz` | One line per segment (SID), in reading order: `block_type`, `boundary_status`, `acip_original`, `tibetan_unicode` (plain conversion), `tibetan_unicode_corrected` (only where a correction applies), `pages` (the folios of the input it spans), `derge` (the Derge volume, folio and line it spans), `children` (its sentences, verse lines or mantra phrases), `toh` (see *Segments*) |
+| `text/<collection>/<work>.jsonl.gz` | One line per segment (SID), in reading order: `block_type`, `boundary_status`, `acip_original`, `tibetan_unicode` (plain conversion), `tibetan_unicode_corrected` (only where a correction applies), `tibetan_unicode_clean` / `clean_status` / `paratext_standoff` (scholarly clean layer separating woodblock plate captions, folio control artifacts, TBRC scan metadata, and residual ACIP bugs with 100% round-trip traceability), `pages` (the folios of the input it spans), `derge` (the Derge volume, folio and line it spans), `children` (its sentences, verse lines or mantra phrases), `toh` (see *Segments*) |
 | `apparatus/<collection>/<work>.jsonl.gz` | Apparatus entries: span in the ACIP original or the Unicode text of a segment (`sid`; `end_sid` where a span runs on into a later segment), lemma, reading, type, action, rule, confidence, status (`accepted` / `proposed` / `rejected` / `unresolved`), evidence (witness and folio.line), and `old_sid`, the entry's SID in the 2026-11-14 release |
 | `crosswalk/<collection>/<work>.tsv.gz` | From the SIDs of the 2026-11-14 release to the segments of this release: for every old SID, the part of its text that each new segment holds, as offsets in the ACIP and in the Unicode text on both sides |
 | `apparatus/rules.tsv` | Rule table for the rule-based corrections (approved 2026-11-03) |
@@ -22,6 +22,9 @@ Release announcement: [English](ANNOUNCEMENT.md) · [한국어](ANNOUNCEMENT.ko.
 | `catalog/titles.tsv` | Titles of every work and of every text in the ACIP catch-all files (`part_of`): ACIP, Wylie, Tibetan script, rKTs standard Tibetan, Sanskrit, Chinese, Korean, and Korean readings of the Tibetan and Sanskrit titles (see *Titles and persons*) |
 | `catalog/persons.tsv` | Authors, translators and revisors per work: name, Korean reading, BDRC person id, source, colophon name |
 | `catalog/sources/<source>/` | Data taken from 20th-century or later publications, one folder per source (see *Sources kept apart*): `lancaster1979/chinese_parallels.tsv` (Koryŏ and Taishō parallels), `kabc/koryo_titles.tsv` (Koryŏ titles), `otani1930/chinese_parallels.tsv` (Kangyur parallels from the Otani concordance) |
+| `tei/<collection>/<work>.xml.gz` | Valid **TEI-XML P5** for all 5,562 works (`<figure><figDesc>`, `<fw>`, `<note>`, `<gap>`, `<unclear>`, `<pb>`, `<milestone>`) |
+| `reports/` | Extracted paratext index (`paratext_extracted.jsonl.gz`), source gaps (`source_gaps.jsonl.gz`), stratified 200-segment gold evaluation (`gold_eval_200.json`), and automated verification report (`verification_report.json`) |
+| `DATASHEET.md`, `codemeta.json` | Dataset documentation, 200-segment gold evaluation Precision/Recall/F1, and CodeMeta 2.0 metadata |
 | `CHANGELOG.md` | Releases |
 
 Collections: Kangyur 565 works (Lhasa), Tengyur 3,384 works (Derge), Sungbum 1,613 works. 145 Sungbum works are

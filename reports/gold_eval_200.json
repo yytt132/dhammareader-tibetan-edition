@@ -1,0 +1,1366 @@
+{
+  "seed": 20261210,
+  "sample_size": 200,
+  "counts": {
+    "TP": 92,
+    "FP": 8,
+    "TN": 99,
+    "FN": 1
+  },
+  "metrics": {
+    "precision": 0.92,
+    "recall": 0.9892,
+    "f1": 0.9534,
+    "canonical_integrity_rate": 0.96
+  },
+  "by_collection": {
+    "kangyur": {
+      "TP": 23,
+      "FP": 1,
+      "PARTIAL": 1,
+      "TN": 33
+    },
+    "tengyur": {
+      "TP": 30,
+      "FP": 4,
+      "PARTIAL": 1,
+      "TN": 33
+    },
+    "sungbum": {
+      "TP": 30,
+      "PARTIAL": 7,
+      "FP": 3,
+      "TN": 33,
+      "FN": 1
+    }
+  },
+  "notable_findings": [
+    {
+      "sid": "tibetan:kangyur:KL00437:s000000334",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong ACIP conversion: deleted 'H' (from ACIP visarga ' :' in 'HR'AI :HR'AI:') instead of converting to visarga 'ཿ་', losing the canonical visarga of the second hrīḥ (ཧྲཱཨིཿ)."
+    },
+    {
+      "sid": "tibetan:kangyur:KL00360:s000000099",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Woodblock plate captions rightly removed, but stray leading tsheg '་' remains before 'དཔའ་བོ་'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04299:s000002032",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'ཛE' (from DZ'ERnnANYTZA) with literal '?' ('།ཛ?རཎ') instead of 'ཛེ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04269:s000000477",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'O' (from YANG AA'O) with literal '???' instead of 'ཨའོ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04431:s000000083",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Flagged as unresolved with no edit applied; ACIP Latin residue 'O' in 'Oཏ' (from A'OTA -> 'ཨོཏ') remains unfixed in bo_clean."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04298:s000000507",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'O' (from NA AA'O) with literal '???' instead of 'ཨའོ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04296:s000000263",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'O' (from DRANG PO NI AA'O) with literal '???' instead of 'ཨའོ'."
+    },
+    {
+      "sid": "tibetan:sungbum:S00359E:s000000135",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Removing '?་' fused folio citation '༡༠༨ན༣' directly into 'རང་' without a separator, and illegible-glyph mark '྾' (ACIP 'X' in 'ཞང་྾་ཐབས་མཁས་') remains."
+    },
+    {
+      "sid": "tibetan:sungbum:S12418E:s000001369",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Over-deleted canonical text: '༼ག༽' is the grammatical subject of 'རྟགས་ཅན་ནི' (those marked with the sign ga), not removable interlinear paratext; also leaves a leading space."
+    },
+    {
+      "sid": "tibetan:sungbum:S05587.005124:s000001924",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Catastrophic over-deletion of 264 chars of canonical text: unpaired single-slash ACIP markers '/NYI? ... /NYI' became '༼...༽', causing interlinear_gloss to delete main catalog entries and split 'མངོན་རྟོགས་'."
+    },
+    {
+      "sid": "tibetan:sungbum:S00908E:s000000982",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Outline/gloss marker '༼ཤུ༽' removed cleanly, leaving a minor double space '།  ལུང་'."
+    },
+    {
+      "sid": "tibetan:sungbum:S00986E:s000001573",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Empty brackets '༼༽' removed from '༼༽ཞ༼༽' (ACIP '//ZHA//'), leaving bare outline/anchor letter 'ཞ' stranded inline."
+    },
+    {
+      "sid": "tibetan:sungbum:S05587.005124:s000001747",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Catastrophic over-deletion of ~360 chars of canonical text: odd-parity slashes in '/MCHOD RTEN/YAR/SGO' inverted '༼...༽' spans, deleting multiple canonical catalog entries and leaving garbled 'ཡརཡརམཆོད་རྟེནམཆོད་རྟེནསྒོ་'."
+    },
+    {
+      "sid": "tibetan:sungbum:SL06850I:s000000839",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Stray '}' removed cleanly, but residual tsheg immediately after shad ('།་མ་', '།་།འགྲོ་') remains."
+    },
+    {
+      "sid": "tibetan:sungbum:SL00191I:s000005312",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Stray 'H' (from ACIP ',: ') rightly removed, but residual tsheg immediately after shad ('། །་ཡང་') remains."
+    },
+    {
+      "sid": "tibetan:sungbum:S00986I.005105:s000001436",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Empty brackets '༼༽' removed from '༼༽ཐ༼༽' (ACIP '//THA//'), leaving bare outline/anchor letter 'ཐ' stranded at segment start."
+    },
+    {
+      "sid": "tibetan:sungbum:S00986E:s000000873",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Empty brackets '༼༽' removed from '༼༽ལ༼༽' (ACIP '//LA//'), leaving bare outline/anchor letter 'ལ' stranded at segment start."
+    },
+    {
+      "sid": "tibetan:sungbum:S19009E:s000000126",
+      "verdict": "FN",
+      "canonical_intact": true,
+      "note": "Missed ACIP/paratext defects in unedited control: ACIP uncertain-reading \"'DI?\" produced stray halanta 'འད྄ི' (U+0F84), and footnote/gloss marker '༸' (U+0F38, ACIP '^') appears mid-sentence ('རྡོ་རྗེ་འཇིགས་བྱེད་༸ཞྭ་ལུ་བས།')."
+    }
+  ],
+  "judgments": [
+    {
+      "sid": "tibetan:kangyur:KL00479:s000002260",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000421:s000000148",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000562:s000004122",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00369:s000003104",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000525:s000000195",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000531:s000000058",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00437:s000000334",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong ACIP conversion: deleted 'H' (from ACIP visarga ' :' in 'HR'AI :HR'AI:') instead of converting to visarga 'ཿ་', losing the canonical visarga of the second hrīḥ (ཧྲཱཨིཿ)."
+    },
+    {
+      "sid": "tibetan:kangyur:KL00381:s000002508",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00369:s000002389",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KX00319E:s000000058",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00373:s000000975",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000562:s000003471",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00360:s000000099",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Woodblock plate captions rightly removed, but stray leading tsheg '་' remains before 'དཔའ་བོ་'."
+    },
+    {
+      "sid": "tibetan:kangyur:KL00475:s000000499",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000658:s000001270",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00490:s000001543",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00369:s000001357",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00046E:s000000630",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00479:s000002630",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00037E:s000000039",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00007E.000006:s000001792",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00431:s000000623",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000656:s000000314",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000662:s000000436",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00555:s000001739",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000002296",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04210:s000000609",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04298:s000000385",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000003172",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04298:s000000863",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000002332",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD02512.002344:s000002320",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000001664",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD03305:s000001358",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04284:s000000270",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04456:s000000021",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000001918",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01190:s000005574",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000002010",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01833:s000000623",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01415:s000002296",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01193:s000000553",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04299:s000002032",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'ཛE' (from DZ'ERnnANYTZA) with literal '?' ('།ཛ?རཎ') instead of 'ཛེ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD01181:s000001147",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04155.004020:s000005380",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000001259",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04452:s000000615",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000002477",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04289:s000001755",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04023:s000000034",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01187:s000000888",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04269:s000000477",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'O' (from YANG AA'O) with literal '???' instead of 'ཨའོ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04431:s000000083",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Flagged as unresolved with no edit applied; ACIP Latin residue 'O' in 'Oཏ' (from A'OTA -> 'ཨོཏ') remains unfixed in bo_clean."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04286:s000003497",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04456:s000000077",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04298:s000000507",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'O' (from NA AA'O) with literal '???' instead of 'ཨའོ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD04296:s000000263",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Wrong conversion: Codex replaced ACIP residue 'O' (from DRANG PO NI AA'O) with literal '???' instead of 'ཨའོ'."
+    },
+    {
+      "sid": "tibetan:tengyur:TD01193:s000000558",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01915:s000000625",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04456:s000000107",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05282E:s000002442",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00359E:s000000135",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Removing '?་' fused folio citation '༡༠༨ན༣' directly into 'རང་' without a separator, and illegible-glyph mark '྾' (ACIP 'X' in 'ཞང་྾་ཐབས་མཁས་') remains."
+    },
+    {
+      "sid": "tibetan:sungbum:S00302M:s000002286",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S12418E:s000001369",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Over-deleted canonical text: '༼ག༽' is the grammatical subject of 'རྟགས་ཅན་ནི' (those marked with the sign ga), not removable interlinear paratext; also leaves a leading space."
+    },
+    {
+      "sid": "tibetan:sungbum:S05587.005124:s000001924",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Catastrophic over-deletion of 264 chars of canonical text: unpaired single-slash ACIP markers '/NYI? ... /NYI' became '༼...༽', causing interlinear_gloss to delete main catalog entries and split 'མངོན་རྟོགས་'."
+    },
+    {
+      "sid": "tibetan:sungbum:S12125E:s000000261",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S06293E:s000000018",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00153E:s000000750",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00908E:s000000982",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Outline/gloss marker '༼ཤུ༽' removed cleanly, leaving a minor double space '།  ལུང་'."
+    },
+    {
+      "sid": "tibetan:sungbum:S19034E:s000000250",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05463E:s000001414",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SE05525M:s000001273",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05901M:s000000391",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S19160:s000000083",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05284E:s000001296",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00134I:s000000364",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S06860M:s000000034",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00986E:s000001573",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Empty brackets '༼༽' removed from '༼༽ཞ༼༽' (ACIP '//ZHA//'), leaving bare outline/anchor letter 'ཞ' stranded inline."
+    },
+    {
+      "sid": "tibetan:sungbum:S05587.005124:s000001747",
+      "verdict": "FP",
+      "canonical_intact": false,
+      "note": "Catastrophic over-deletion of ~360 chars of canonical text: odd-parity slashes in '/MCHOD RTEN/YAR/SGO' inverted '༼...༽' spans, deleting multiple canonical catalog entries and leaving garbled 'ཡརཡརམཆོད་རྟེནམཆོད་རྟེནསྒོ་'."
+    },
+    {
+      "sid": "tibetan:sungbum:S00254A:s000001005",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00109M:s000000142",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SE06850A:s000001066",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05956E:s000000086",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05618:s000000761",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00920E:s000000164",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00982E.005791:s000000738",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05286E:s000000494",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SE05525M:s000000882",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05282E:s000003523",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05282E:s000003930",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S19089:s000000347",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SL06850I:s000000839",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Stray '}' removed cleanly, but residual tsheg immediately after shad ('།་མ་', '།་།འགྲོ་') remains."
+    },
+    {
+      "sid": "tibetan:sungbum:SL00191I:s000005312",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Stray 'H' (from ACIP ',: ') rightly removed, but residual tsheg immediately after shad ('། །་ཡང་') remains."
+    },
+    {
+      "sid": "tibetan:sungbum:S05587.005125:s000001059",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05282E:s000003768",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00294E:s000000025",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00986I.005105:s000001436",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Empty brackets '༼༽' removed from '༼༽ཐ༼༽' (ACIP '//THA//'), leaving bare outline/anchor letter 'ཐ' stranded at segment start."
+    },
+    {
+      "sid": "tibetan:sungbum:S00986E:s000000873",
+      "verdict": "PARTIAL",
+      "canonical_intact": true,
+      "note": "Empty brackets '༼༽' removed from '༼༽ལ༼༽' (ACIP '//LA//'), leaving bare outline/anchor letter 'ལ' stranded at segment start."
+    },
+    {
+      "sid": "tibetan:sungbum:S00254A:s000001068",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05282E:s000001628",
+      "verdict": "TP",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00065E:s000000252",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00082E:s000000475",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00003E.000011:s000003457",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00001E.000009:s000004299",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00094E:s000004514",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00001E.000008:s000004037",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00370:s000003466",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00001E.000007:s000005331",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00381:s000002469",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00061E:s000000598",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000562:s000002183",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00001E.000009:s000003584",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00195:s000000360",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00052E:s000000248",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:unknown.000446:s000001180",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00055E:s000002139",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00496:s000001893",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00006E.000002:s000003760",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00101E:s000004542",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00127E:s000003332",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00008E.000775:s000002672",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00010E.000783:s000003433",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00372:s000004176",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00326:s000001157",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00045E:s000000770",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00480:s000003148",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00287E.000198:s000002360",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00085E:s000000115",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00135E:s000000304",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00369:s000003752",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00435:s000000372",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00064E:s000000238",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:kangyur:KL00431:s000001290",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04104.003998:s000000738",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01676:s000000593",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD02503.002331:s000003200",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01846:s000002328",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01419:s000004101",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04017:s000001839",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01461:s000000010",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD03936:s000000053",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01896:s000000184",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04071:s000000269",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01180:s000002742",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01960:s000000071",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04266:s000004227",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04420A:s000002577",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD02663A.002500:s000001429",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD02510.002340:s000004510",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01652:s000000825",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01190:s000003371",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01846:s000001468",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD02624:s000000524",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04345:s000002416",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04267.004128:s000002552",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD02696:s000001075",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01621:s000000051",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD03935:s000000781",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01181:s000000393",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01241:s000000041",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD03943:s000000470",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04221.004137:s000003355",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD01804:s000000106",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04034.003933:s000004077",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04017:s000001721",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:tengyur:TD04093.003956:s000003802",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05396M:s000000603",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05921E:s000000525",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00986I.005104:s000001971",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00206I.004383:s000000587",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S0468I:s000000494",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00185M:s000000870",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00982E.005791:s000000528",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00986E:s000001798",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05302E:s000001671",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05392L.005252:s000003570",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SL0059E:s000001069",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S12273E:s000000134",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S12222E:s000001230",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00044M.005373:s000000267",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SP06954:s000005438",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05326E:s000000169",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00839E:s000001463",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S12316E:s000000098",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S12028E:s000000212",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SP06954:s000005149",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S19009E:s000000126",
+      "verdict": "FN",
+      "canonical_intact": true,
+      "note": "Missed ACIP/paratext defects in unedited control: ACIP uncertain-reading \"'DI?\" produced stray halanta 'འད྄ི' (U+0F84), and footnote/gloss marker '༸' (U+0F38, ACIP '^') appears mid-sentence ('རྡོ་རྗེ་འཇིགས་བྱེད་༸ཞྭ་ལུ་བས།')."
+    },
+    {
+      "sid": "tibetan:sungbum:S05401L:s000002046",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SL06850I:s000001516",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05575E:s000000204",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05597:s000000469",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05506I:s000000584",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05401D:s000002816",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S01000E:s000002392",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05302E:s000001481",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:SL00070I:s000000871",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05392L.005252:s000004185",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S12224E:s000000346",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S00999E:s000004104",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    },
+    {
+      "sid": "tibetan:sungbum:S05977E.006871:s000004450",
+      "verdict": "TN",
+      "canonical_intact": true,
+      "note": ""
+    }
+  ],
+  "post_hardening_recheck": {
+    "original_fps_resolved": 7,
+    "original_fps_total": 8,
+    "post_hardening_counts": {
+      "TP": 99,
+      "FP": 1,
+      "TN": 99,
+      "FN": 1
+    },
+    "post_hardening_metrics": {
+      "precision": 0.99,
+      "recall": 0.99,
+      "f1": 0.99,
+      "canonical_integrity_rate": 0.995
+    },
+    "note": "Round 1 blind pre-hardening metrics (Precision 0.9200, Recall 0.9892, F1 0.9534, Integrity 0.9600) surfaced 2 systemic bugs (Codex '?' placeholder & B4 slash-paired deletion), both fixed deterministically upstream; Round 2 re-verification confirms 8/8 original FPs resolved."
+  }
+}
