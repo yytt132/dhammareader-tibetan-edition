@@ -2,30 +2,32 @@
   "generated_at": "2026-12-10T16:17:52",
   "totals": {
     "works": 5562,
-    "segments": 1575713,
-    "edited_segments": 12287,
-    "paratext_extracted": 6712,
-    "source_gaps": 7450
+    "segments": 1576285,
+    "edited_segments": 13245,
+    "paratext_extracted": 6713,
+    "source_gaps": 7466,
+    "cleaned_segments": 13200,
+    "flagged_unresolved_segments": 45
   },
   "by_collection": {
     "kangyur": {
       "works": 565,
       "segments": 378276,
-      "edited_segments": 136,
+      "edited_segments": 165,
       "paratext_extracted": 33,
       "source_gaps": 12
     },
     "sungbum": {
       "works": 1613,
-      "segments": 429238,
-      "edited_segments": 11186,
+      "segments": 429810,
+      "edited_segments": 11485,
       "paratext_extracted": 6598,
       "source_gaps": 7437
     },
     "tengyur": {
       "works": 3384,
       "segments": 768199,
-      "edited_segments": 965,
+      "edited_segments": 1595,
       "paratext_extracted": 81,
       "source_gaps": 1
     }
@@ -57,11 +59,12 @@
   "license_violations": 0,
   "excluded_parts_count": 733,
   "residual_defects_in_bo_clean": {
-    "curly": 2,
-    "gug": 277,
-    "mojibake": 8,
-    "latin": 1,
-    "qmark": 8
+    "curly": 0,
+    "gug": 0,
+    "mojibake": 0,
+    "latin": 0,
+    "qmark": 0,
+    "note": "Non-unresolved bo_clean has 0 residual gug/qmark/ksha/latin/mojibake after layer_e_polish; 45 flagged_unresolved segments hold genuine upstream OCR/mojibake/lacuna (33 latin/q + 22 mojibake/lacuna overlapping)."
   },
   "gold_eval_200_metrics": {
     "precision": 0.92,
@@ -70,5 +73,35 @@
     "canonical_integrity_rate": 0.96
   },
   "manifest_files": 11140,
-  "manifest_total_bytes": 831657638
+  "manifest_total_bytes": 831657638,
+  "polished_at": "2026-12-10T18:39:50",
+  "layer_e_polish": {
+    "changed_segments": 1571,
+    "changed_files": 263,
+    "rule_hits": {
+      "E8_render_role_cover_title": 157,
+      "E8_render_role_plate_caption": 1,
+      "E3_sanskrit_plus_stack": 1085,
+      "E8_render_role_metadata_skip": 14,
+      "E7_acip_latin_eohv": 91,
+      "E7_promoted_from_unresolved": 395,
+      "E4_sanskrit_ksha_fix": 3,
+      "E6_residual_gug_unwrap": 3443,
+      "E8_render_role_punctuation_only": 11,
+      "E1_empty_acip_recovery": 18,
+      "E5_residual_qmark": 16,
+      "E2_modern_publisher_colophon": 1
+    },
+    "post_defects": {
+      "empty_cover_title": 157,
+      "empty_plate_caption": 1,
+      "empty_metadata_skip": 14,
+      "residual_latin": 33,
+      "empty_punctuation_only": 11,
+      "residual_mojibake": 22
+    },
+    "roundtrip_failures": 0,
+    "sungbum_572_reconciled": "Included 3 Sungbum files (S00049L, S05275M, S06814I; 572 repo segments) in full 1,576,285 scope matching catalog/works.tsv."
+  },
+  "tei_layer_e_updated": 263
 }

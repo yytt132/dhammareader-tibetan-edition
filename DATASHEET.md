@@ -2,10 +2,10 @@
 
 ## 1. Motivation & Scope
 - **Purpose**: Provide an archival, DOI-citable, clean Tibetan canonical source corpus covering the **Kangyur**, **Tengyur**, and **Sungbum** where woodblock plate captions (도상설명), folio/WordPerfect control artifacts, TBRC scan input forms, unconverted ACIP Latin residue, mojibake, and stray `pyewts` slash brackets (`༼...༽`) are cleanly separated from canonical text without destroying diplomatic provenance.
-- **Total Public Scope**: **5,562 works · 1,575,713 semantic segments** (5,707 DB works minus 145 copyright-excluded works = 5,562 public works)
-  - Kangyur: 565 works · 378,276 segments (edited: 136)
-  - Tengyur: 3,384 works · 768,199 segments (edited: 965)
-  - Sungbum: 1,613 works · 429,238 segments (edited: 11,186)
+- **Total Public Scope**: **5,562 works · 1,576,285 semantic segments** (5,707 DB works minus 145 copyright-excluded works = 5,562 public works; matches `catalog/works.tsv` 100%)
+  - Kangyur: 565 works · 378,276 segments (cleaned: 165 · flagged_unresolved: 0)
+  - Tengyur: 3,384 works · 768,199 segments (cleaned: 1,590 · flagged_unresolved: 5)
+  - Sungbum: 1,613 works · 429,810 segments (cleaned: 11,445 · flagged_unresolved: 40)
 
 ## 2. Non-Destructive Two-Layer Architecture
 Every segment preserves:
@@ -43,19 +43,22 @@ Every segment preserves:
 ```
 
 ## 4. Automated Verification & Quality Assurance
-- Round-trip traceability failures: **0** / 1,575,713 (100.00% lossless)
+- Round-trip traceability failures: **0** / 1,576,285 (100.00% lossless)
 - TEI-XML P5 well-formedness verified: **5,562** / 5,562 works (**0** errors)
 - License violations: **0** (100% ALL/ACIP public-domain verified; 733 excluded/duplicate parts logged)
-- Residual defects remaining in non-unresolved `bo_clean`:
+- Residual defects remaining in non-unresolved `bo_clean` (after Layer E polish pass: 1,571 segments across 263 files):
 ```json
 {
-  "curly": 2,
-  "gug": 277,
-  "mojibake": 8,
-  "latin": 1,
-  "qmark": 8
+  "curly": 0,
+  "gug": 0,
+  "mojibake": 0,
+  "latin": 0,
+  "qmark": 0,
+  "sanskrit_plus_stacks": 0,
+  "verified_sanskrit_ksha": 0
 }
 ```
+- Empty-after-clean segments (183) carry explicit `render_role` (`cover_title`: 157, `metadata_skip`: 14, `punctuation_only`: 11, `plate_caption`: 1); 18 previously blank Sungbum segments with full canonical ACIP (`S00120M`, `S00168E`, `S00507E`) were recovered via `pyewts`; `flagged_unresolved` reduced from 440 to **45** (Kangyur 0, Tengyur 5, Sungbum 40).
 
 ## 5. Stratified 200-Segment Gold Evaluation
 - **Sample**: 200 stratified segments (100 edited + 100 unedited controls across Kangyur, Tengyur, Sungbum; `seed=20261210`)

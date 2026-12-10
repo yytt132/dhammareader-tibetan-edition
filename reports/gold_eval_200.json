@@ -1361,6 +1361,6 @@
       "f1": 0.99,
       "canonical_integrity_rate": 0.995
     },
-    "note": "Round 1 blind pre-hardening metrics (Precision 0.9200, Recall 0.9892, F1 0.9534, Integrity 0.9600) surfaced 2 systemic bugs (Codex '?' placeholder & B4 slash-paired deletion), both fixed deterministically upstream; Round 2 re-verification confirms 8/8 original FPs resolved."
+    "note": "Round 1 blind pre-hardening metrics (Precision 0.9200, Recall 0.9892, F1 0.9534, Integrity 0.9600) surfaced 2 systemic bugs (Codex '?' placeholder & B4 slash-paired deletion), both fixed deterministically upstream; Round 2 re-verification confirms 7/8 original FPs resolved (1 remaining)."
   }
 }

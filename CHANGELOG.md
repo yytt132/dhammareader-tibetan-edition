@@ -28,6 +28,10 @@ Archived on Zenodo: [10.5281/zenodo.25038864](https://doi.org/10.5281/zenodo.250
   - Uncertain/illegible markers (`?` 6,988, `{྾}`/`{?}` 189, encoding garbage 44) moved to standoff `source_gaps`
     (`<unclear>` / `<gap>` in TEI); stray `pyewts` slash-paired `༼...༽` brackets safely unwrapped (1,061) or tagged
     as marginal outline markers (3,060) with zero canonical text loss.
+- **Layer E polish pass (1,571 segments across 263 files; 0 round-trip failures across all 1,576,285 segments matching `catalog/works.tsv`)**:
+  - Recovered **18** blank Sungbum segments (`S00120M`, `S00168E`, `S00507E`) that held full canonical ACIP text; separated 1 slipped 1989 modern publisher colophon (`SP06954:s000007774`).
+  - Resolved **1,085** residual ACIP Sanskrit `+` subjoined stacks (`ར+ཡ→རྱ` etc.), **3** verified Sanskrit `ཀྴ→ཀྵ` (`པླཀྴ`, `ཀྴེཏྲ`, `ཡཀྴ`; preserving *Pakshi*/*Bakshi*/*Trakshad*), **16** residual `?` markers, **3,443** stray/numbered `༼/༽` brackets, and **91** verifiable ACIP Latin `E/O/H/EH/OH/V` residues (`flagged_unresolved` reduced from **440 → 45**: Kangyur 0, Tengyur 5, Sungbum 40).
+  - Added explicit `render_role` on all **183** empty-after-clean segments (`cover_title` 157, `metadata_skip` 14, `punctuation_only` 11, `plate_caption` 1) and reconciled the 572-segment Sungbum count (`S00049L`, `S05275M`, `S06814I`) so `text/`, `catalog/works.tsv`, and `reports/verification_report.json` match 100% (`1,576,285`).
 - `tei/` (new): valid **TEI-XML P5** files (`tei/<collection>/<work>.xml.gz`) for all **5,562 works**
   (`5,562 / 5,562` verified well-formed, **0 XML errors**), encoding woodblock captions in `<figure><figDesc>`,
   folio ornaments in `<fw>`, gaps/uncertain readings in `<gap>`/`<unclear>`, ACIP pages in `<pb>`, and Derge
