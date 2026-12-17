@@ -2,12 +2,13 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Dhammareader Tibetan Canon Edition"
+version: "2026-12-17"
 abstract: >-
   A corrected and scholarly cleaned Unicode edition of the ACIP Tibetan Kangyur
   (Lhasa edition, 565 works), Tengyur (Derge edition, 3,384 works) and Sungbum
-  (1,613 works), providing diplomatic and cleaned canonical text layers,
-  100% round-trip standoff paratext separation (woodblock plate captions,
-  folio ornaments, modern scan metadata, ACIP conversion fixes), a critical
+  (1,613 works; 5,562 works / 1,570,757 segments total), providing
+  diplomatic and cleaned canonical text layers, 100% round-trip standoff paratext
+  separation and Derge-verified tsheg/orthographic errata corrections, a critical
   apparatus, Derge volume/folio/line locators, valid TEI-XML P5 encodings,
   a stratified 200-segment gold evaluation, and catalogues of titles and persons.
 authors:
@@ -29,4 +30,4 @@ keywords:
   - TEI-XML P5
   - critical apparatus
   - paratext separation
-date-released: 2026-12-10
+date-released: 2026-12-17

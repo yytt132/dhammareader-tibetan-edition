@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-17 (Layer F Derge-verified tsheg/orthographic errata and Sungbum deduplication)
+
+Applies **Layer F** witness-verified ACIP syllable-boundary (tsheg) and orthographic errata corrections across **937**
+public-domain works (**3,072** segments, **3,223** standoff edits) non-destructively in
+`tibetan_unicode_clean`, promotes **2,465** Derge-verified apparatus decisions (`reviewer: user_20261215`) in
+`apparatus/`, removes **54** newly identified hidden Sungbum duplicate streams (**5,528** segments across **7** works),
+and regenerates valid TEI-XML P5 encodings for all modified works. The diplomatic layers (`acip_original`,
+`tibetan_unicode`, `tibetan_unicode_corrected`) and `crosswalk/` remain untouched.
+
+- **Layer F witness-verified ACIP errata (`3,072` segments across Kangyur `361`, Tengyur `1,984`, Sungbum `727`)**:
+  - `TD04019` (*Āryalaṅkāvatāravṛtti* / `D4019`): **5** segments (`6` edits) verified against Derge (`དོན་དམ་བར་→དོན་དམ་པར་`, `རྣམ་བར་→རྣམ་པར་`, `ཚོགས་ཀྱིས་→ཚོགས་ཀྱི་ས་`, `རིགས་ཀྱིས་→རིགས་ཀྱི་ས་`, `ཉན་ཐོས་ཀྱིས་→ཉན་ཐོས་ཀྱི་ས་`).
+  - Kangyur & Tengyur high-risk `A11_tsheg_position_differs` waves (`F2_derge_a11_tsheg_verified`: **2,625** standoff edits): context-audited Derge witness resolutions covering negation-inverting `ལམ→ལ་མ`, instrumental/genitive `ཀྱིས↔ཀྱི་ས` (`གྱིས↔གྱི་ས`, `གིས↔གི་ས`, `ཡིས↔ཡི་ས`), `བདག→བ་དག`, `གནས→ག་ནས`, `བསྟན→བ་སྟན`, `གཞན→ག་ཞན`, `གལ→ག་ལ`, `འོན→འོ་ན`, and `བདེ→བ་དེ`.
+  - Sungbum morphological & orthographic errata: **43** segments (`44` edits, `F3_sungbum_morphological_tsheg`, e.g., `རྟགས་ལམ་ལྟོས་པར→རྟགས་ལ་མ་ལྟོས་པར`) and **528** segments (`548` edits, `F4_sungbum_ortho_bar_to_par`: `རྣམ་བར་→རྣམ་པར་` and `དོན་དམ་བར་→དོན་དམ་པར་`).
+  - Every edit is recorded in `paratext_standoff` (`stage: layer_f_witness_errata_20261215`) with **0 round-trip failures** across all **1,570,757** segments.
+- **`apparatus/` (2,465 entries across 678 files)**: updated `2,463` `A11_tsheg_position_differs` entries and `2` `TD04019` `A08_particle_witness_grammatical` entries from `proposed` (`witness_alignment`) to `accepted` (`reviewer: user_20261215`) with decision timestamps and philological notes.
+- **Sungbum hidden duplicate stream removal (`54` streams, `5,528` segments across `7` works)**:
+  - Removed duplicate streams from `S00347E` (`306 → 160`), `S05301E` (`860 → 777`), `S05392L` (`7,707 → 3,854`), `S05977E` (`5,524 → 4,224`), `S05977M` (`2,622 → 2,586`), `S06363E` (`511 → 479`), and `S06380E` (`549 → 471`), preserving primary streams (`0` empty works).
+  - Logged all `54` excluded streams in `catalog/left_out.tsv` and updated `catalog/works.tsv`, `reports/verification_report.json`, `reports/paratext_extracted.jsonl.gz`, and `reports/source_gaps.jsonl.gz` to exact reconciled total **1,570,757** segments across **5,562** works.
+- **`tei/` & release assets**: regenerated and validated TEI-XML P5 for all **937** modified works (`5,562 / 5,562` valid, **0** XML errors) and attached updated flat tabular mirrors (`kangyur_segments.tsv.gz`, `tengyur_segments.tsv.gz`, `sungbum_segments.tsv.gz`) to the `2026-12-17` GitHub Release.
+
 ## 2026-12-10 (scholarly clean layer, paratext separation, TEI-XML P5 and Derge locators)
 
 Adds Derge volume/folio/line locators (`derge`, `catalog/derge_volumes.tsv`), a non-destructive scholarly clean

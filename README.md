@@ -178,6 +178,15 @@ with gzip.open("text/kangyur/KL00119E.jsonl.gz", "rt", encoding="utf-8") as f:
         clean = r["tibetan_unicode_clean"] or r["tibetan_unicode_corrected"] or r["tibetan_unicode"]
 ```
 
+### Layer F witness-verified errata and Sungbum deduplication (2026-12-17)
+
+Building non-destructively on the 2026-12-10 clean layer, the `2026-12-17` release adds:
+
+- **Derge-verified tsheg and orthographic errata (`Layer F`, `3,072` segments / `3,223` standoff edits across 937 works)**:
+  - **2,465** critical apparatus entries (`2,463` high-risk `A11_tsheg_position_differs` syllable-boundary errata across Kangyur and Tengyur, plus `2` `TD04019` `A08` orthographic entries) promoted to `accepted` (`reviewer: user_20261215`) in `apparatus/` across 678 files and reflected in `tibetan_unicode_clean` with reversible standoff records (`stage: layer_f_witness_errata_20261215`).
+  - **571** Sungbum segments corrected for morphological missing-tsheg (`43` segments) and orthographic `རྣམ་བར་→རྣམ་པར་` / `དོན་དམ་བར་→དོན་དམ་པར་` (`528` segments).
+- **Sungbum hidden duplicate stream removal (`54` streams, `5,528` segments across 7 works)**: `S00347E`, `S05301E`, `S05392L`, `S05977E`, `S05977M`, `S06363E`, and `S06380E` deduplicated and logged in `catalog/left_out.tsv`. Reconciled corpus total: **5,562 works · 1,570,757 segments** (**0** round-trip failures, **0** TEI-XML P5 errors, **0** Korean text).
+
 ## Known issues
 
 - 4 accepted entries are not applied: their reading would remove a shad of the base.
